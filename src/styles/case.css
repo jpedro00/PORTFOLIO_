@@ -1,0 +1,490 @@
+.case {
+  --chamber: var(--accent);
+}
+.case--xnamai { --chamber: var(--bronze); }
+.case--nitrus { --chamber: var(--cobalt); }
+.case--signguard { --chamber: #4f8f8b; }
+.case--salesgame { --chamber: #b3703f; }
+
+.case-head {
+  padding-top: 8.5rem;
+  padding-bottom: var(--sp-6);
+  border-bottom: var(--line-w) solid var(--line);
+  background: radial-gradient(
+    50rem 26rem at 20% 0%,
+    color-mix(in srgb, var(--chamber) 12%, transparent),
+    transparent 70%
+  );
+}
+.case-back {
+  display: inline-block;
+  color: var(--fg-faint);
+  margin-bottom: var(--sp-6);
+  transition: color var(--dur-fast);
+}
+.case-back:hover {
+  color: var(--fg);
+}
+.case-index {
+  color: color-mix(in srgb, var(--chamber) 75%, var(--fg-faint));
+}
+.case-kicker {
+  color: var(--fg-faint);
+  margin-top: var(--sp-2);
+}
+.case-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 8vw, 7rem);
+  font-variation-settings: 'wght' 760;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  margin-block: var(--sp-3) var(--sp-4);
+}
+.case-summary {
+  color: var(--fg-soft);
+  font-size: var(--text-md);
+  max-width: 42rem;
+}
+
+.case-body {
+  max-width: min(48rem, 100% - var(--gutter) * 2);
+  padding-block: var(--sp-6) var(--sp-7);
+}
+.case-section {
+  margin-block: var(--sp-6);
+}
+.case-label {
+  color: var(--chamber);
+  margin-bottom: var(--sp-3);
+}
+.case-section p {
+  color: var(--fg-soft);
+  line-height: 1.75;
+}
+.case-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-3);
+  color: var(--fg-soft);
+  line-height: 1.65;
+}
+.case-list li::before {
+  content: '— ';
+  color: var(--chamber);
+}
+.case-list--results li::before {
+  content: '▸ ';
+  color: var(--ok);
+}
+
+.case-stage {
+  color: var(--chamber);
+  margin-block: var(--sp-6);
+}
+
+.case-flow {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-left: var(--line-w) solid var(--line-strong);
+  display: grid;
+  gap: var(--sp-4);
+}
+.case-flow-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(8rem, auto) 1fr;
+  gap: var(--sp-4);
+  padding-left: var(--sp-5);
+  align-items: baseline;
+}
+.case-flow-step::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--chamber);
+}
+.case-flow-k {
+  color: var(--fg);
+  letter-spacing: 0.16em;
+}
+.case-flow-d {
+  color: var(--fg-soft);
+}
+
+.case-stack {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.case-stack li {
+  border: var(--line-w) solid var(--line);
+  border-radius: var(--radius-1);
+  padding: 3px 9px;
+  color: var(--fg-soft);
+}
+.case-links {
+  margin-top: var(--sp-4);
+  display: flex;
+  gap: var(--sp-4);
+}
+.case-links a {
+  color: var(--fg-soft);
+  transition: color var(--dur-fast);
+}
+.case-links a:hover {
+  color: var(--chamber);
+}
+
+.case-next {
+  display: grid;
+  gap: var(--sp-2);
+  padding-top: var(--sp-5);
+  color: var(--fg-faint);
+}
+.case-next-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-variation-settings: 'wght' 720;
+  color: var(--fg);
+  transition: color var(--dur-fast), transform var(--dur-fast) var(--ease-standard);
+}
+.case-next:hover .case-next-title {
+  color: var(--chamber);
+  transform: translateX(8px);
+}
+
+@media (max-width: 560px) {
+  .case-flow-step {
+    grid-template-columns: 1fr;
+    gap: var(--sp-1);
+  }
+}
+
+/* ==================== PHASE II — CASE DEPTH =================== */
+.case-wrap {
+  padding-block: var(--sp-6) var(--sp-7);
+}
+.case-body {
+  max-width: 48rem;
+  margin-inline: auto;
+}
+.case-dna {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-4);
+}
+.case-dna-item {
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  color: var(--chamber);
+  border: var(--line-w) solid color-mix(in srgb, var(--chamber) 45%, var(--line));
+  border-radius: var(--radius-1);
+  padding: 2px 8px;
+}
+.case-handson {
+  margin-top: var(--sp-3);
+  color: var(--fg-faint);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+}
+.case-private {
+  margin-top: var(--sp-3);
+  color: var(--fg-faint);
+  font-size: var(--text-xs);
+  letter-spacing: 0.2em;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-1);
+  display: inline-block;
+  padding: var(--sp-1) var(--sp-3);
+}
+
+/* ownership map — architectural line, qualitative states */
+.ownership-map {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-3);
+}
+.ownership-row {
+  display: grid;
+  grid-template-columns: minmax(7rem, auto) 1fr auto;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.ownership-area {
+  color: var(--fg-soft);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+}
+.ownership-line {
+  position: relative;
+  height: 1px;
+  background: var(--line);
+}
+.ownership-line i {
+  position: absolute;
+  left: 0;
+  top: -3.5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--chamber);
+  animation: own-dot 0.9s var(--ease-standard) both;
+}
+.reveal.in .ownership-line i,
+.ownership-line i {
+  left: calc(100% - 8px);
+}
+@keyframes own-dot {
+  from { left: 0; opacity: 0; }
+  to { opacity: 1; }
+}
+.ownership-state {
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  color: var(--chamber);
+}
+
+/* incident — symptom → trace → cause → decision → fix → validation */
+.case-incident .incident {
+  list-style: none;
+  padding: 0;
+  border-left: 2px solid color-mix(in srgb, var(--chamber) 50%, var(--line));
+  display: grid;
+  gap: var(--sp-4);
+}
+.incident-stage {
+  display: grid;
+  grid-template-columns: minmax(7rem, auto) 1fr;
+  gap: var(--sp-4);
+  padding-left: var(--sp-4);
+  position: relative;
+}
+.incident-stage::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--chamber);
+}
+.incident-k {
+  color: var(--chamber);
+  font-size: var(--text-xs);
+  letter-spacing: 0.18em;
+}
+.incident-v {
+  color: var(--fg-soft);
+  line-height: 1.65;
+}
+.incident-trace-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.incident-trace-list li {
+  font-size: var(--text-xs);
+  color: var(--fg-soft);
+  border: var(--line-w) solid var(--line);
+  border-radius: var(--radius-1);
+  padding: 2px 8px;
+}
+.incident-trace-list li:not(:last-child)::after {
+  content: ' →';
+  color: var(--chamber);
+}
+
+/* decision ledger */
+.ledger {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-5);
+}
+.ledger-entry {
+  border: var(--line-w) solid var(--line);
+  border-radius: var(--radius-2);
+  padding: var(--sp-4);
+}
+.ledger-decision {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-variation-settings: 'wght' 680;
+  letter-spacing: 0.03em;
+  margin-bottom: var(--sp-3);
+}
+.ledger-grid {
+  display: grid;
+  grid-template-columns: minmax(8rem, auto) 1fr;
+  gap: var(--sp-2) var(--sp-4);
+  margin: 0;
+}
+.ledger-grid dt {
+  color: var(--fg-faint);
+  font-size: var(--text-xs);
+  letter-spacing: 0.16em;
+}
+.ledger-grid dd {
+  margin: 0;
+  color: var(--fg-soft);
+  font-size: 0.95rem;
+}
+.ledger-grid dt:nth-of-type(3) {
+  color: color-mix(in srgb, #c0554d 70%, var(--fg-faint));
+}
+
+/* related system — cross-links */
+.case-related {
+  display: grid;
+  gap: var(--sp-2);
+  border-top: var(--line-w) solid var(--line);
+  padding-top: var(--sp-5);
+  margin-top: var(--sp-6);
+}
+.case-related-k {
+  color: var(--fg-faint);
+  font-size: var(--text-xs);
+  letter-spacing: 0.16em;
+}
+.case-related-link {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-variation-settings: 'wght' 680;
+  color: var(--fg);
+  transition: color var(--dur-fast), transform var(--dur-fast) var(--ease-standard);
+}
+.case-related-link:hover {
+  color: var(--chamber);
+  transform: translateX(6px);
+}
+
+/* ---- per-case editorial identity ---- */
+/* 01 ops dossier: ownership opens the file */
+.case-body--ops .case-ownership {
+  border: var(--line-w) solid var(--line);
+  border-radius: var(--radius-2);
+  padding: var(--sp-4);
+  background: color-mix(in srgb, var(--panel) 35%, transparent);
+}
+/* 02 network: horizontal flow + before/after strip */
+.case-flow--h {
+  border-left: 0;
+  border-top: var(--line-w) solid var(--line-strong);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  padding-top: var(--sp-4);
+}
+.case-flow--h .case-flow-step {
+  grid-template-columns: 1fr;
+  padding-left: 0;
+  gap: var(--sp-1);
+  flex: 1 1 10rem;
+}
+.case-flow--h .case-flow-step::before {
+  left: 0;
+  top: calc(-1 * var(--sp-4) - 4px);
+}
+.case-beforeafter {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: var(--sp-4);
+  align-items: center;
+  margin-bottom: var(--sp-5);
+}
+.ba-k {
+  color: var(--fg-faint);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  margin-bottom: var(--sp-2);
+}
+.ba-monolith {
+  border: var(--line-w) solid color-mix(in srgb, #c0554d 45%, var(--line));
+  border-radius: var(--radius-1);
+  padding: var(--sp-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.ba-monolith span {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: var(--fg-faint);
+}
+.ba-monolith span::after {
+  content: ' ·';
+}
+.ba-arrow {
+  color: var(--chamber);
+}
+.ba-modules {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-2);
+}
+.ba-module {
+  border: var(--line-w) solid color-mix(in srgb, var(--chamber) 45%, var(--line));
+  border-radius: var(--radius-1);
+  padding: var(--sp-1) var(--sp-2);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--fg-soft);
+  text-align: center;
+}
+/* 03 report: ruled, clinical, numbered findings */
+.case-body--report .case-section {
+  border-top: var(--line-w) solid var(--line);
+  padding-top: var(--sp-4);
+  margin-block: var(--sp-5);
+}
+.report-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-3);
+  color: var(--fg-soft);
+  line-height: 1.65;
+}
+.report-n {
+  color: var(--chamber);
+  margin-right: var(--sp-3);
+  letter-spacing: 0.1em;
+}
+/* 04 sim */
+.case-body--sim .lab {
+  border-color: color-mix(in srgb, var(--chamber) 40%, var(--line));
+}
+
+@media (max-width: 640px) {
+  .incident-stage,
+  .ownership-row {
+    grid-template-columns: 1fr;
+    gap: var(--sp-1);
+  }
+  .ownership-line {
+    display: none;
+  }
+  .case-beforeafter {
+    grid-template-columns: 1fr;
+  }
+  .ba-arrow {
+    transform: rotate(90deg);
+    justify-self: center;
+  }
+  .ledger-grid {
+    grid-template-columns: 1fr;
+  }
+}

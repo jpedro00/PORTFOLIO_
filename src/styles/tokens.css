@@ -1,0 +1,103 @@
+/* ============================================================
+   MERIDIAN — design tokens
+   λ (--lambda) is written by src/features/lambda at runtime.
+   0 = ENGINEERING (bronze) · 1 = INTELLIGENCE (cobalt)
+   ============================================================ */
+
+:root {
+  /* material palette */
+  --obsidian: #0e0e10;
+  --graphite: #232327;
+  --graphite-2: #2e2e34;
+  --bone: #f2efe7;
+  --stone: #ddd6c8;
+  --stone-2: #c9c1b0;
+  --bronze: #a98e5f;
+  --cobalt: #4a63d8;
+  --ok: #5a9d6f;
+
+  /* runtime (JS writes these every frame; static fallbacks below) */
+  --lambda: 0.5;
+  --accent: #7a799c;
+  --wght-eng: 640;
+  --wght-int: 640;
+
+  /* type */
+  --font-display: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-base: 1rem;
+  --text-md: clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem);
+  --text-lg: clamp(1.35rem, 1.1rem + 1vw, 2rem);
+  --text-xl: clamp(1.9rem, 1.4rem + 2.4vw, 3.4rem);
+  --text-display: clamp(3.2rem, 1.6rem + 11vw, 11.5rem);
+
+  /* space — modular, φ-flavored steps */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.8125rem;
+  --sp-4: 1.3125rem;
+  --sp-5: 2.125rem;
+  --sp-6: 3.4375rem;
+  --sp-7: 5.5625rem;
+  --sp-8: 9rem;
+  --gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --content-max: 82.5rem;
+
+  /* radius / border */
+  --radius-1: 3px;
+  --radius-2: 8px;
+  --line-w: 1px;
+
+  /* motion */
+  --dur-micro: 0.16s;
+  --dur-fast: 0.24s;
+  --dur-normal: 0.42s;
+  --dur-slow: 0.8s;
+  --dur-cinematic: 1.15s;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.55, 0, 0.7, 0.2);
+
+  /* z scale */
+  --z-base: 0;
+  --z-content: 1;
+  --z-sticky: 10;
+  --z-nav: 20;
+  --z-cursor: 40;
+  --z-transition: 50;
+  --z-debug: 60;
+}
+
+/* ---------- atmosphere: light = stone & daylight ---------- */
+:root,
+:root[data-theme='light'] {
+  --bg: var(--bone);
+  --bg-soft: #eae6da;
+  --panel: var(--stone);
+  --panel-deep: var(--stone-2);
+  --fg: #17171a;
+  --fg-soft: #55524a;
+  --fg-faint: #8a8578;
+  --line: #17171a22;
+  --line-strong: #17171a55;
+  --glow-strength: 14%;
+  color-scheme: light;
+}
+
+/* ---------- atmosphere: dark = obsidian & constellations ---------- */
+:root[data-theme='dark'] {
+  --bg: var(--obsidian);
+  --bg-soft: #141417;
+  --panel: var(--graphite);
+  --panel-deep: #1a1a1e;
+  --fg: #eceae2;
+  --fg-soft: #a7a49a;
+  --fg-faint: #6d6a62;
+  --line: #f2efe71f;
+  --line-strong: #f2efe74d;
+  --glow-strength: 22%;
+  color-scheme: dark;
+}
