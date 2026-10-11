@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { deriveSceneState } from '../src/features/meridian3d/sceneState';
+import { deriveSceneState, shouldRenderScene } from '../src/features/meridian3d/sceneState';
 
 describe('MERIDIAN scene state', () => {
   it('clamps inputs and maps each project to a distinct motif', () => {
@@ -11,5 +11,11 @@ describe('MERIDIAN scene state', () => {
 
   it('marks reduced motion as static', () => {
     expect(deriveSceneState({ lambda: 1, progress: 0.8, project: null, reducedMotion: true }).static).toBe(true);
+  });
+
+  it('avoids the full renderer for reduced motion and constrained touch input', () => {
+    expect(shouldRenderScene({ reducedMotion: false, coarsePointer: false })).toBe(true);
+    expect(shouldRenderScene({ reducedMotion: true, coarsePointer: false })).toBe(false);
+    expect(shouldRenderScene({ reducedMotion: false, coarsePointer: true })).toBe(false);
   });
 });

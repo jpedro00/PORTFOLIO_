@@ -12,7 +12,7 @@ export function Chronos() {
 
         <ol className="chronos-track">
           {t.chronos.entries.map((e, index) => (
-            <li key={e.org} className="chronos-entry reveal">
+            <li key={`${e.org}-${e.period}-${e.role}`} className="chronos-entry reveal">
               <p className="mono chronos-period">
                 {e.period} {index === t.chronos.entries.length - 1 && <em>{t.chronos.now}</em>}
               </p>

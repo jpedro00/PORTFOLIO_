@@ -184,7 +184,7 @@ function SalesgameBody({ project }: BodyProps) {
       <SectionBlock label={t.caseExtra.labels.lab}>
         <SalesgameLab />
       </SectionBlock>
-      <div className="case-stage active reveal" aria-hidden="true">
+      <div className="case-stage active reveal">
         <SalesgameVisual interactive />
       </div>
       <SectionBlock label={L.system}>

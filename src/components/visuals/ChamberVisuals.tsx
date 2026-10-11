@@ -130,7 +130,7 @@ export function SignguardVisual(_props: { interactive?: boolean } = {}) {
           MED · chainId mismatch
         </span>
         <span className="mono sg-chip sg-chip--info" style={{ ['--d' as string]: '1.2s' }}>
-          INFO · permit2 grant
+          INFO · contract interaction
         </span>
       </div>
     </div>

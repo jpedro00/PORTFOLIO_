@@ -279,7 +279,8 @@ html.has-cursor [contenteditable='true'] {
   opacity: 0;
   z-index: calc(var(--z-debug) + 11);
 }
-html.has-cursor .cursor {
+html.has-cursor .cursor,
+html.has-cursor .cursor-dot {
   display: grid;
 }
 .cursor.is-big {

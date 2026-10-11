@@ -13,6 +13,7 @@ import { Home } from '../pages/Home';
 import { CasePage } from '../pages/CasePage';
 import { NotFound } from '../pages/NotFound';
 import { useIdle } from '../hooks/useIdle';
+import { SceneErrorBoundary } from '../features/meridian3d/SceneErrorBoundary';
 
 const Atlas = lazy(() => import('../features/atlas/Atlas'));
 const MeridianScene = lazy(() => import('../features/meridian3d/MeridianScene'));
@@ -46,7 +47,7 @@ function Shell() {
         {t.meta.skip}
       </a>
       <Header />
-      <Suspense fallback={null}><MeridianScene /></Suspense>
+      <SceneErrorBoundary><Suspense fallback={null}><MeridianScene /></Suspense></SceneErrorBoundary>
       <main id="main">
         <Routes>
           <Route path="/" element={<Home />} />
