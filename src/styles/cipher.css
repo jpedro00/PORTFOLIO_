@@ -1,0 +1,7 @@
+.cipher { position: relative; display: inline-block; }
+.cipher-semantic { color: transparent; }
+.cipher-ornament { position: absolute; inset: 0; color: inherit; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .cipher-semantic { color: inherit; }
+  .cipher-ornament { display: none; }
+}

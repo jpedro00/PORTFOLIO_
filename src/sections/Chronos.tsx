@@ -11,10 +11,10 @@ export function Chronos() {
         </div>
 
         <ol className="chronos-track">
-          {t.chronos.entries.map((e) => (
+          {t.chronos.entries.map((e, index) => (
             <li key={e.org} className="chronos-entry reveal">
               <p className="mono chronos-period">
-                {e.period} <em>{t.chronos.now}</em>
+                {e.period} {index === t.chronos.entries.length - 1 && <em>{t.chronos.now}</em>}
               </p>
               <h3 className="chronos-org">{e.org}</h3>
               <p className="chronos-role">{e.role}</p>

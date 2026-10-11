@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import type { KeyboardEvent } from 'react';
 import { useI18n } from '../../i18n';
 
 /**
@@ -117,6 +118,16 @@ export function SignguardLab() {
   const lab = t.caseExtra.signguard.lab;
   const [tab, setTab] = useState(0);
   const content = [lab.raw, lab.decoded, lab.findings, lab.explanation];
+  const tabsRef = useRef<Array<HTMLButtonElement | null>>([]);
+  const selectFromKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const last = lab.tabs.length - 1;
+    const next = event.key === 'ArrowRight' ? (index + 1) % lab.tabs.length : event.key === 'ArrowLeft' ? (index - 1 + lab.tabs.length) % lab.tabs.length : event.key === 'Home' ? 0 : event.key === 'End' ? last : index;
+    if (next !== index) {
+      event.preventDefault();
+      setTab(next);
+      tabsRef.current[next]?.focus();
+    }
+  };
 
   return (
     <div className="lab lab-signguard" data-source="labs">
@@ -128,15 +139,20 @@ export function SignguardLab() {
             key={name}
             type="button"
             role="tab"
+            ref={(element) => { tabsRef.current[i] = element; }}
+            id={`signguard-tab-${i}`}
+            aria-controls="signguard-panel"
             aria-selected={tab === i}
+            tabIndex={tab === i ? 0 : -1}
             className={`mono lab-tab${tab === i ? ' is-active' : ''}`}
             onClick={() => setTab(i)}
+            onKeyDown={(event) => selectFromKey(event, i)}
           >
             {name}
           </button>
         ))}
       </div>
-      <p key={tab} className={`lab-payload${tab === 3 ? '' : ' mono'}`} role="tabpanel">
+      <p id="signguard-panel" aria-labelledby={`signguard-tab-${tab}`} key={tab} className={`lab-payload${tab === 3 ? '' : ' mono'}`} role="tabpanel">
         {content[tab]}
       </p>
     </div>

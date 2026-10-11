@@ -237,17 +237,22 @@ html.intro-lock .stelae {
 }
 
 /* ---------- custom cursor ---------- */
-html.has-cursor body {
+html.has-cursor,
+html.has-cursor body,
+html.has-cursor body * {
   cursor: none;
 }
-html.has-cursor input[type='range'] {
-  cursor: ew-resize;
+html.has-cursor input,
+html.has-cursor textarea,
+html.has-cursor [contenteditable='true'] {
+  cursor: text;
 }
+.cursor-dot,
 .cursor {
   position: fixed;
   left: 0;
   top: 0;
-  z-index: var(--z-cursor);
+  z-index: calc(var(--z-debug) + 10);
   width: 14px;
   height: 14px;
   border: 1.5px solid var(--accent);
@@ -261,6 +266,18 @@ html.has-cursor input[type='range'] {
     width var(--dur-fast) var(--ease-standard),
     height var(--dur-fast) var(--ease-standard),
     background-color var(--dur-fast) linear;
+}
+.cursor-dot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  pointer-events: none;
+  opacity: 0;
+  z-index: calc(var(--z-debug) + 11);
 }
 html.has-cursor .cursor {
   display: grid;

@@ -34,7 +34,8 @@ export const pt: Dict = {
   },
 
   hero: {
-    eyebrow: 'FULL STACK DEVELOPER & AI ENGINEER',
+    eyebrow: 'TECH LEAD & AI ENGINEER',
+    intro: 'Idealizo e lidero produtos na TironiTech, conectando inteligência artificial, interfaces e serviços que operam em produção.',
     poleEngA: 'FULL STACK',
     poleEngB: 'DEVELOPER',
     poleIntA: 'AI',
@@ -82,7 +83,7 @@ export const pt: Dict = {
       {
         period: 'DEZ 2025 —',
         org: 'TironiTech',
-        role: 'Junior Full-Stack Developer',
+        role: 'AI Engineer (ML/DL), Analista e Tester',
         points: [
           'Desenvolvimento e manutenção das aplicações reais da empresa, do frontend ao backend.',
           'APIs REST, autenticação, PostgreSQL e integrações com pagamentos e plataformas de e-commerce.',
@@ -90,10 +91,16 @@ export const pt: Dict = {
           'Integrações comerciais: rastreamento de conversões de WhatsApp conectado ao Google Ads.',
         ],
       },
+      {
+        period: '2026 —',
+        org: 'TironiTech',
+        role: 'Tech Lead & AI Engineer',
+        points: ['Direção técnica dos requisitos à validação das entregas.', 'Implementação direta de funcionalidades centrais e integrações de IA.'],
+      },
     ],
     education: {
-      org: 'FATEC',
-      course: 'Análise e Desenvolvimento de Sistemas — em andamento',
+      org: 'FATEC Ourinhos',
+      course: 'Análise e Desenvolvimento de Sistemas — 3º semestre, 2025–atual',
     },
   },
 
@@ -121,6 +128,8 @@ export const pt: Dict = {
         title: 'Analisador de DNA',
         desc: 'Analisador de sequências modular em C — cadastro, análise, ordenação, arquivos e comparação, compilado com Make.',
       },
+      'clube-da-rifa': { title: 'Clube da Rifa', desc: 'Ideia própria financiada: SaaS multi-tenant de campanhas e comunidades, em desenvolvimento.' },
+      agrogestor: { title: 'AgroGestor', desc: 'Projeto FATEC de gestão rural documentado com 44 requisitos, 30 regras de negócio e UML.' },
     },
   },
 
@@ -192,19 +201,19 @@ export const pt: Dict = {
     },
 
     nitrus: {
-      tag: 'INTELIGÊNCIA COMERCIAL COM IA',
-      title: 'NITRUS',
+      tag: 'ASSISTENTE DE VENDAS COM IA NO WHATSAPP',
+      title: 'ChatBô',
       summary:
-        'Plataforma de IA para vendas em canais comerciais — um agente que lê dados reais de comércio através de uma camada de adaptação, sem embutir nenhum ERP.',
+        'Assistente de vendas com IA para WhatsApp que transforma conversa em um fluxo completo de compra.',
       overview:
-        'O NITRUS — evolução do xnamaiAgente — conecta um agente de IA aos sistemas comerciais de uma empresa para apoiar vendas e atendimento em canais como WhatsApp, Instagram e Telegram, com dashboards de previsão, saúde de pipeline e lead scoring.',
+        'ChatBô foi idealizado e liderado por mim com financiamento da TironiTech. O GPT conduz a conversa enquanto serviços Python controlam carrinho, cliente, frete, pagamento e pedido por um adaptador FastAPI para a Tray.',
       problem:
         'Um agente de IA que embute um ERP morre com aquele ERP. O agente precisa de dados comerciais vivos — produtos, clientes, pedidos — sem carregar dentro de si os detalhes de implementação da Tray ou do Mercos.',
       role:
         'Arquitetura de frontend e modularização progressiva, a reformulação visual completa da plataforma e trabalho na arquitetura de adaptadores que conecta o agente aos sistemas comerciais.',
       system: [
         'Modelo → Agente → Commerce Adapter → Tray / Mercos: o adaptador expõe interfaces estáveis, então o agente nunca fala “ERP”.',
-        'Módulos de dashboard extraídos de um workspace superdimensionado: Resumo Executivo, Previsão de Receita, Saúde do Pipeline, Lead Scoring, Rotina Comercial, Capacidade de Atendimento, Clientes Fiéis e Recentes, Retenção.',
+        'Serviços Python mantêm explícitos carrinho, cliente, frete por CEP, desconto PIX, pagamento e pedido.',
         'Orquestração assíncrona mantida centralizada enquanto a apresentação foi decomposta em componentes focados.',
         'Reformulação visual completa: hierarquia mais clara, tipografia proporcional, identidade própria.',
       ],
@@ -213,10 +222,10 @@ export const pt: Dict = {
         { k: 'AGENTE', d: 'sustenta a conversa e a intenção de negócio' },
         { k: 'ADAPTER', d: 'interface estável sobre sistemas comerciais' },
         { k: 'TRAY / MERCOS', d: 'produtos, clientes e pedidos reais' },
-        { k: 'DASHBOARDS', d: 'previsão, saúde de pipeline, lead scoring' },
+        { k: 'CHECKOUT', d: 'frete por CEP, desconto PIX e link oficial de pagamento' },
       ],
       challenge:
-        'O Dashboard Workspace tinha crescido até virar um único componente gigante. Foi decomposto progressivamente — módulo a módulo — mantendo as chamadas assíncronas centralizadas, para que o comportamento nunca regredisse durante a reorganização.',
+        'O adaptador primeiro rejeitava a requisição localmente com HTTP 422. Após corrigir o contrato, a Tray retornou HTTP 400 por um campo obrigatório. Corrigir as duas camadas viabilizou a primeira compra completa.',
       decisions: [
         'Uma camada de adaptadores isola os ERPs: adicionar uma plataforma significa adicionar um adaptador, não reescrever o agente.',
         'Extrair componentes progressivamente em vez de uma reescrita big-bang.',
@@ -235,20 +244,20 @@ export const pt: Dict = {
       summary:
         'Uma camada de verificação antes da assinatura: decodifica requests de carteira, agrupa achados por risco e explica o que está realmente sendo autorizado.',
       overview:
-        'A maioria das pessoas aprova operações de blockchain sem entendê-las. O SignGuard inspeciona interações de carteira — requisições de conta, transações, typed data, permissões, trocas de rede, Permit2 — e as transforma em informação clara de risco antes da assinatura.',
+        'O SignGuard explica conexões, assinaturas e transações antes da confirmação, sinalizando phishing, aprovações arriscadas e interações suspeitas com smart contracts.',
       problem:
-        'Uma solicitação de assinatura é um bloco opaco de bytes. A parte perigosa — uma aprovação ilimitada de token, um chainId incompatível, uma concessão Permit2 — é invisível até que algo a decodifique e explique.',
+        'As solicitações de carteira são difíceis de entender exatamente no momento em que a decisão importa.',
       role:
-        'Concepção e implementação do pipeline de análise e do seu modelo de segurança: interceptação de requests, decodificação de ABI e typed data, capability findings e agrupamento de risco.',
+        'Implementação do produto e da UX de segurança em uma extensão Chrome JavaScript publicada na Chrome Web Store como v1.0.2 em PT/EN.',
       system: [
-        'Intercepta os principais tipos de interação: eth_requestAccounts, envio de transações, assinaturas de typed data, permissões, troca de rede, assets e Permit2.',
-        'Decodificação de ABI e interpretação de typed data EIP-712 transformam payloads brutos em estrutura com significado.',
+        'Explica conexões, assinaturas e transações antes da confirmação.',
+        'Sinaliza phishing, aprovações de token arriscadas e interações suspeitas com smart contracts.',
         'buildCapabilityFindings produz entradas tipadas de CapabilityFinding; RiskGroups as organiza por severidade.',
         'Verificações cruzadas, como detecção de chainId incompatível, capturam requests destinados à rede errada.',
       ],
       flow: [
         { k: 'REQUEST', d: 'a interação da carteira é interceptada' },
-        { k: 'DECODE', d: 'ABI + typed data viram estrutura' },
+        { k: 'INSPECIONAR', d: 'o pedido vira uma ação compreensível' },
         { k: 'ANALYZE', d: 'capability findings são construídos' },
         { k: 'RISK', d: 'achados agrupados por severidade' },
         { k: 'EXPLAIN', d: 'linguagem clara, tecnicamente exata' },

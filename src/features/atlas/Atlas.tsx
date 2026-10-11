@@ -12,17 +12,28 @@ export default function Atlas({ onClose }: { onClose: () => void }) {
   const { t } = useI18n();
   const traced = useTraced();
   const closeRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
+      if (e.key === 'Tab' && panelRef.current) {
+        const focusable = [...panelRef.current.querySelectorAll<HTMLElement>('button, a[href], [tabindex]:not([tabindex="-1"])')];
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
     };
     window.addEventListener('keydown', onKey);
     document.documentElement.classList.add('atlas-open');
     return () => {
       window.removeEventListener('keydown', onKey);
       document.documentElement.classList.remove('atlas-open');
+      returnFocus?.focus();
     };
   }, [onClose]);
 
@@ -38,7 +49,7 @@ export default function Atlas({ onClose }: { onClose: () => void }) {
 
   return (
     <div className="atlas" role="dialog" aria-modal="true" aria-label={t.atlas.title}>
-      <div className="atlas-panel">
+      <div className="atlas-panel" ref={panelRef}>
         <header className="atlas-head">
           <div>
             <p className="mono atlas-kicker">04 // {t.atlas.title}</p>

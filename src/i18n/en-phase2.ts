@@ -109,9 +109,8 @@ export const en2 = {
   },
 
   aboutAuthor: [
-    'I work directly in the code. Components, routes, services, database state, integrations — and the awkward bugs that live between them, even when they cross the frontend/backend boundary.',
-    'Some of these systems started before me. That is part of the job: reading what already exists, understanding why it behaves the way it does, changing the right part and proving that the rest still works. When I start from zero, the internal structure matters to me as much as the screen.',
-    'The four systems here cover different problem shapes on purpose — payments and automation, AI over commerce data, Web3 security, multiplayer state. The common thread is the full path: interface → API → database → integration → production.',
+    "I'm João Pedro Ferreira Matos, Tech Lead & AI Engineer at TironiTech and a third-semester Systems Analysis and Development student at FATEC Ourinhos. I joined in December 2025, working with AI, analysis and testing. Today I help define technical direction from requirements to release validation while implementing core features myself.",
+    'Some products started as my own ideas and received company funding, including ChatBô and Clube da Rifa. I work with React, Node.js, Python and PostgreSQL, connecting interfaces, services and integrations to business rules that need to hold up in production.',
   ],
 
   caseExtra: {
@@ -174,15 +173,15 @@ export const en2 = {
 
     nitrus: {
       role:
-        'Restructured the frontend: extracted dashboard responsibilities from an oversized workspace into focused modules while keeping asynchronous orchestration centralized, redesigned the platform’s visual identity, and worked on the adapter architecture that separates the agent from any single ERP.',
+        'I conceived and lead ChatBô, connecting an AI conversation to Python services that control the cart, customer, shipping, payment and order flow.',
       incident: {
-        title: 'THE OVERSIZED WORKSPACE',
-        symptom: 'One workspace component had absorbed executive summary, forecasting, pipeline health, lead scoring and more — every change risked everything.',
-        trace: ['component boundaries', 'async call sites', 'shared state', 'render paths'],
-        cause: 'Presentation and data orchestration had grown together with no module seams.',
-        decision: 'Extract presentation progressively, module by module, without moving async behavior in the same step.',
-        fix: 'Focused modules — Executive Summary, Revenue Forecast, Pipeline Health, Lead Scoring and others — around a centralized orchestration core.',
-        validation: 'Behavior compared after each extraction; no regression window spanning more than one module.',
+        title: 'THE TWO-LAYER VALIDATION',
+        symptom: 'Checkout could not reach a complete purchase.',
+        trace: ['FastAPI contract', 'HTTP 422', 'Tray request', 'HTTP 400', 'required field'],
+        cause: 'The local adapter rejected the first contract; after that fix, Tray required an additional field.',
+        decision: 'Trace and correct each validation boundary instead of masking the upstream response.',
+        fix: 'Aligned the FastAPI payload and then supplied the required Tray field.',
+        validation: 'The first complete WhatsApp purchase succeeded; 377 tests belong to that documented historical delivery.',
       },
       ledger: [
         {
@@ -209,14 +208,14 @@ export const en2 = {
 
     signguard: {
       role:
-        'Intercepted the main wallet interaction types, decoded ABI and EIP-712 typed data into structure, modeled typed capability findings (buildCapabilityFindings → CapabilityFinding), classified them into risk groups and explained each operation before the signature.',
+        'Built the product and security UX for a JavaScript Chrome extension that explains wallet connections, signatures and transactions before confirmation.',
       incident: {
         title: 'THE OPAQUE REQUEST',
         symptom: 'A signature request reaches the user as bytes — an unlimited approval looks identical to a harmless one.',
-        trace: ['method', 'payload', 'ABI', 'typed data', 'chainId', 'permissions'],
+        trace: ['request', 'origin', 'permission', 'risk signal', 'explanation'],
         cause: 'Wallet UX shows the request, not its meaning; the risk is in the decoded semantics.',
         decision: 'Model findings as typed structures and group by severity — never a single score that hides nuance.',
-        fix: 'buildCapabilityFindings turns decoded requests into CapabilityFinding entries organized in RiskGroups, including chainId mismatch checks and Permit2 analysis.',
+        fix: 'Present the request and its risk signals in clear language before confirmation.',
         validation: 'Deterministic decoding across the covered request types; explanation matches the decoded payload, not a heuristic guess.',
       },
       ledger: [
@@ -239,7 +238,7 @@ export const en2 = {
         tabs: ['RAW', 'DECODED', 'FINDINGS', 'EXPLANATION'],
         raw: '0x095ea7b3…  ·  eth_sendTransaction  ·  data: a94f…c201',
         decoded: 'approve(spender: 0x7d3e…91af, amount: MAX_UINT256)  ·  chainId: 1 → request built for 137',
-        findings: 'HIGH · unlimited approval — MED · chainId mismatch — INFO · permit2 grant',
+        findings: 'HIGH · unlimited approval — MED · suspicious network — INFO · contract interaction',
         explanation: 'This grants a contract permission to move ALL of this token, on a different network than your wallet is on. Nothing is signed until you decide.',
       },
     },

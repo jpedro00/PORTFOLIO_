@@ -23,4 +23,13 @@ describe('i18n parity', () => {
     const flat = JSON.stringify([en, pt, en2, pt2]);
     expect(flat.includes('""')).toBe(false);
   });
+
+  it('contains ChatBô facts without the obsolete analytics narrative', () => {
+    const copy = JSON.stringify([en, pt, en2, pt2]);
+    expect(copy).toContain('ChatBô');
+    expect(copy).toContain('HTTP 422');
+    expect(copy).toContain('HTTP 400');
+    expect(copy).not.toMatch(/lead scoring|revenue forecast|previsão de receita/i);
+    expect(copy).not.toMatch(/Permit2|EIP-712|ABI decoding/i);
+  });
 });

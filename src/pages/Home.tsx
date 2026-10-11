@@ -45,7 +45,7 @@ export function Home() {
   }, [loc.hash]);
 
   useEffect(() => {
-    document.title = 'João Pedro — Full Stack Developer & AI Engineer';
+    document.title = 'João Pedro — Tech Lead & AI Engineer';
   }, []);
 
   return (

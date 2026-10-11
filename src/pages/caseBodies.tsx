@@ -44,7 +44,7 @@ function XnamaiBody({ project }: BodyProps) {
           ))}
         </ul>
       </SectionBlock>
-      <div className="case-stage active reveal" aria-hidden="true">
+      <div className="case-stage active reveal">
         <XnamaiVisual interactive />
       </div>
       <NarrativeBlock label={L.role} text={t.caseExtra.xnamai.role} />
@@ -65,7 +65,7 @@ function XnamaiBody({ project }: BodyProps) {
 }
 
 /* 02 — NITRUS: INTELLIGENCE NETWORK / ARCHITECTURE EVOLUTION */
-const NITRUS_MODULES = ['EXEC SUMMARY', 'REVENUE FORECAST', 'PIPELINE HEALTH', 'LEAD SCORING', 'ROUTINE', 'CAPACITY', 'RETENTION'];
+const NITRUS_MODULES = ['CONVERSATION', 'PRODUCT SEARCH', 'CART', 'SHIPPING', 'PIX DISCOUNT', 'PAYMENT LINK', 'ORDER'];
 
 function NitrusBody({ project }: BodyProps) {
   const { t } = useI18n();
@@ -75,7 +75,7 @@ function NitrusBody({ project }: BodyProps) {
   return (
     <div className="case-body case-body--network">
       <NarrativeBlock label={L.overview} text={c.overview} />
-      <div className="case-stage active reveal" aria-hidden="true">
+      <div className="case-stage active reveal">
         <NitrusVisual />
       </div>
       <SectionBlock label={L.system} className="case-beforeafter-wrap">

@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useI18n } from '../i18n';
 import { prefersReducedMotion } from '../lib/motion';
+import { CipherText } from '../features/cipher/CipherText';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -37,7 +38,7 @@ export function Manifesto() {
         <p className="manifesto-text">
           {t.manifesto.lines.map((line, i) => (
             <span key={i} className="manifesto-line reveal" style={{ transitionDelay: `${i * 70}ms` }}>
-              {line}
+              <CipherText text={line} seed={i + (lang === 'pt' ? 17 : 3)} />
             </span>
           ))}
         </p>

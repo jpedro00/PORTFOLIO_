@@ -32,7 +32,8 @@ export const en = {
   },
 
   hero: {
-    eyebrow: 'FULL STACK DEVELOPER & AI ENGINEER',
+    eyebrow: 'TECH LEAD & AI ENGINEER',
+    intro: 'I conceive and lead products at TironiTech, connecting AI, interfaces and services that run in production.',
     poleEngA: 'FULL STACK',
     poleEngB: 'DEVELOPER',
     poleIntA: 'AI',
@@ -80,7 +81,7 @@ export const en = {
       {
         period: 'DEC 2025 —',
         org: 'TironiTech',
-        role: 'Junior Full-Stack Developer',
+        role: 'AI Engineer (ML/DL), Analyst & Tester',
         points: [
           'Development and maintenance of the company’s live applications, frontend to backend.',
           'REST APIs, authentication, PostgreSQL, and integrations with payments and e-commerce platforms.',
@@ -88,10 +89,16 @@ export const en = {
           'Commercial integrations: WhatsApp conversion tracking wired to Google Ads.',
         ],
       },
+      {
+        period: '2026 —',
+        org: 'TironiTech',
+        role: 'Tech Lead & AI Engineer',
+        points: ['Technical direction from requirements through release validation.', 'Hands-on implementation of core product features and AI integrations.'],
+      },
     ],
     education: {
-      org: 'FATEC',
-      course: 'Systems Analysis and Development — in progress',
+      org: 'FATEC Ourinhos',
+      course: 'Systems Analysis and Development — 3rd semester, 2025–present',
     },
   },
 
@@ -119,6 +126,8 @@ export const en = {
         title: 'DNA Analyzer',
         desc: 'Modular sequence analyzer in C — registration, analysis, sorting, file handling and comparison, built with Make.',
       },
+      'clube-da-rifa': { title: 'Clube da Rifa', desc: 'A funded original idea: a multi-tenant campaign and community SaaS currently in development.' },
+      agrogestor: { title: 'AgroGestor', desc: 'FATEC rural-management project documented through 44 requirements, 30 business rules and UML.' },
     },
   },
 
@@ -190,19 +199,19 @@ export const en = {
     },
 
     nitrus: {
-      tag: 'AI COMMERCE INTELLIGENCE',
-      title: 'NITRUS',
+      tag: 'AI SALES ASSISTANT FOR WHATSAPP',
+      title: 'ChatBô',
       summary:
-        'An AI sales platform for commercial channels — an agent that reads real commerce data through an adapter layer instead of embedding any single ERP.',
+        'An AI sales assistant for WhatsApp that turns conversation into a complete commerce flow.',
       overview:
-        'NITRUS — the evolution of xnamaiAgente — pairs an AI agent with a company’s commercial systems to support sales and service across channels such as WhatsApp, Instagram and Telegram, with dashboards for forecasting, pipeline health and lead scoring.',
+        'ChatBô was conceived and led by me with TironiTech funding. GPT conducts the conversation while Python services control cart, customer, shipping, payment and orders through a FastAPI adapter for Tray.',
       problem:
         'An AI agent that hardcodes one ERP dies with that ERP. The agent needs live commerce data — products, customers, orders — without carrying Tray’s or Mercos’s implementation details inside itself.',
       role:
         'Frontend architecture and progressive modularization, the platform’s full visual redesign, and work on the adapter-based architecture that connects the agent to commercial systems.',
       system: [
         'Model → Agent → Commerce Adapter → Tray / Mercos: the adapter exposes stable interfaces, so the agent never speaks ERP.',
-        'Dashboard modules extracted from one oversized workspace: Executive Summary, Revenue Forecast, Pipeline Health, Lead Scoring, Commercial Routine, Service Capacity, Loyal & Recent Customers, Retention.',
+        'Python services keep cart, customer, postal-code shipping, PIX discount, payment and order state explicit.',
         'Async orchestration kept centralized while presentation was decomposed into focused components.',
         'A complete visual redesign: clearer hierarchy, proportional typography, an identity of its own.',
       ],
@@ -211,10 +220,10 @@ export const en = {
         { k: 'AGENT', d: 'holds conversation and business intent' },
         { k: 'ADAPTER', d: 'stable interface over commerce systems' },
         { k: 'TRAY / MERCOS', d: 'real products, customers and orders' },
-        { k: 'DASHBOARDS', d: 'forecast, pipeline health, lead scoring' },
+        { k: 'CHECKOUT', d: 'postal-code shipping, PIX discount and official payment link' },
       ],
       challenge:
-        'The Dashboard Workspace had grown into a single oversized component. It was decomposed progressively — module by module — while keeping async calls centralized, so behavior never regressed during the reorganization.',
+        'The adapter first rejected the request locally with HTTP 422. After its contract was corrected, Tray returned HTTP 400 for a required field. Fixing both layers enabled the first complete purchase.',
       decisions: [
         'An adapter layer isolates ERPs: adding a platform means adding an adapter, not rewriting the agent.',
         'Extract components progressively instead of a big-bang rewrite.',
@@ -233,20 +242,20 @@ export const en = {
       summary:
         'A verification layer before the signature: decodes wallet requests, groups findings by risk and explains what is actually being authorized.',
       overview:
-        'Most people approve blockchain operations without understanding them. SignGuard inspects wallet interactions — account requests, transactions, typed data, permissions, network switches, Permit2 — and turns them into clear risk information before the user signs.',
+        'SignGuard explains wallet connections, signatures and transactions before confirmation, highlighting phishing, risky token approvals and suspicious smart-contract interactions.',
       problem:
-        'A signature request is opaque bytes. The dangerous part — an unlimited token approval, a mismatched chainId, a Permit2 grant — is invisible unless something decodes and explains it first.',
+        'Wallet prompts are difficult to understand at the moment a decision matters most.',
       role:
-        'Design and implementation of the analysis pipeline and its security model: request interception, ABI and typed-data decoding, capability findings and risk grouping.',
+        'Product and security UX implementation for a JavaScript Chrome extension published in the Chrome Web Store as v1.0.2 in PT/EN.',
       system: [
-        'Intercepts the main wallet interaction types: eth_requestAccounts, transaction sending, typed-data signatures, permissions, network switching, assets and Permit2.',
-        'ABI decoding and EIP-712 typed-data interpretation turn raw payloads into structured meaning.',
+        'Explains connections, signatures and transactions before confirmation.',
+        'Flags phishing, risky token approvals and suspicious smart-contract interactions.',
         'buildCapabilityFindings produces typed CapabilityFinding entries; RiskGroups organize them by severity.',
         'Cross-checks such as chainId mismatch detection catch requests aimed at the wrong network.',
       ],
       flow: [
         { k: 'REQUEST', d: 'wallet interaction is intercepted' },
-        { k: 'DECODE', d: 'ABI + typed data parsed into structure' },
+        { k: 'INSPECT', d: 'the request becomes an understandable action' },
         { k: 'ANALYZE', d: 'capability findings are built' },
         { k: 'RISK', d: 'findings grouped by severity' },
         { k: 'EXPLAIN', d: 'plain language, technically exact' },

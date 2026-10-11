@@ -15,6 +15,7 @@ import { NotFound } from '../pages/NotFound';
 import { useIdle } from '../hooks/useIdle';
 
 const Atlas = lazy(() => import('../features/atlas/Atlas'));
+const MeridianScene = lazy(() => import('../features/meridian3d/MeridianScene'));
 
 function AtlasHost() {
   const [open, setOpen] = useState(false);
@@ -45,6 +46,7 @@ function Shell() {
         {t.meta.skip}
       </a>
       <Header />
+      <Suspense fallback={null}><MeridianScene /></Suspense>
       <main id="main">
         <Routes>
           <Route path="/" element={<Home />} />

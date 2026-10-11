@@ -106,9 +106,8 @@ export const pt2: Dict2 = {
   },
 
   aboutAuthor: [
-    'Eu trabalho diretamente no código. Componentes, rotas, serviços, estado de banco, integrações — e os bugs desconfortáveis que vivem entre eles, mesmo quando cruzam a fronteira frontend/backend.',
-    'Alguns desses sistemas começaram antes de mim. Isso faz parte do trabalho: ler o que já existe, entender por que se comporta daquele jeito, mudar a parte certa e provar que o resto continua funcionando. Quando começo do zero, a estrutura interna me importa tanto quanto a tela.',
-    'Os quatro sistemas aqui cobrem formatos de problema diferentes de propósito — pagamentos e automação, IA sobre dados comerciais, segurança Web3, estado multiplayer. O fio comum é o caminho completo: interface → API → banco → integração → produção.',
+    'Sou João Pedro Ferreira Matos, Tech Lead & AI Engineer na TironiTech e estudante do terceiro semestre de Análise e Desenvolvimento de Sistemas na FATEC Ourinhos. Entrei em dezembro de 2025, trabalhando com IA, análise e testes. Hoje apoio a direção técnica dos requisitos à validação das entregas e implemento funcionalidades centrais.',
+    'Alguns produtos começaram como ideias minhas e receberam financiamento da empresa, como ChatBô e Clube da Rifa. Trabalho com React, Node.js, Python e PostgreSQL, conectando interfaces, serviços e integrações a regras de negócio que precisam funcionar em produção.',
   ],
 
   caseExtra: {
@@ -171,15 +170,15 @@ export const pt2: Dict2 = {
 
     nitrus: {
       role:
-        'Reestruturei o frontend: extraí responsabilidades de um workspace superdimensionado em módulos focados mantendo a orquestração assíncrona centralizada, redesenhei a identidade visual da plataforma e trabalhei na arquitetura de adaptadores que separa o agente de qualquer ERP específico.',
+        'Idealizei e lidero o ChatBô, conectando uma conversa de IA a serviços Python que controlam carrinho, cliente, frete, pagamento e pedido.',
       incident: {
-        title: 'O WORKSPACE SUPERDIMENSIONADO',
-        symptom: 'Um único componente de workspace absorveu resumo executivo, previsão, saúde de pipeline, lead scoring e mais — toda mudança arriscava tudo.',
-        trace: ['fronteiras de componente', 'pontos de chamada async', 'estado compartilhado', 'caminhos de render'],
-        cause: 'Apresentação e orquestração de dados cresceram juntas, sem costuras de módulo.',
-        decision: 'Extrair a apresentação progressivamente, módulo a módulo, sem mover o comportamento assíncrono no mesmo passo.',
-        fix: 'Módulos focados — Resumo Executivo, Previsão de Receita, Saúde do Pipeline, Lead Scoring e outros — em torno de um núcleo de orquestração centralizado.',
-        validation: 'Comportamento comparado após cada extração; nenhuma janela de regressão maior que um módulo.',
+        title: 'A VALIDAÇÃO EM DUAS CAMADAS',
+        symptom: 'O checkout não conseguia concluir uma compra.',
+        trace: ['contrato FastAPI', 'HTTP 422', 'request Tray', 'HTTP 400', 'campo obrigatório'],
+        cause: 'O adaptador local rejeitava o primeiro contrato; após a correção, a Tray exigia um campo adicional.',
+        decision: 'Rastrear e corrigir cada fronteira de validação sem mascarar a resposta externa.',
+        fix: 'Alinhar o payload FastAPI e depois fornecer o campo obrigatório da Tray.',
+        validation: 'A primeira compra completa no WhatsApp foi concluída; 377 testes pertencem à entrega histórica documentada.',
       },
       ledger: [
         {
@@ -206,14 +205,14 @@ export const pt2: Dict2 = {
 
     signguard: {
       role:
-        'Interceptei os principais tipos de interação de carteira, decodifiquei ABI e typed data EIP-712 em estrutura, modelei capability findings tipados (buildCapabilityFindings → CapabilityFinding), classifiquei em grupos de risco e expliquei cada operação antes da assinatura.',
+        'Construí o produto e a UX de segurança de uma extensão Chrome em JavaScript que explica conexões, assinaturas e transações antes da confirmação.',
       incident: {
         title: 'O REQUEST OPACO',
         symptom: 'Uma solicitação de assinatura chega ao usuário como bytes — uma aprovação ilimitada parece idêntica a uma inofensiva.',
-        trace: ['método', 'payload', 'ABI', 'typed data', 'chainId', 'permissões'],
+        trace: ['solicitação', 'origem', 'permissão', 'sinal de risco', 'explicação'],
         cause: 'A UX da carteira mostra o request, não o significado; o risco está na semântica decodificada.',
         decision: 'Modelar achados como estruturas tipadas e agrupar por severidade — nunca um score único que esconde nuance.',
-        fix: 'buildCapabilityFindings transforma requests decodificados em entradas CapabilityFinding organizadas em RiskGroups, incluindo checagem de chainId incompatível e análise de Permit2.',
+        fix: 'Apresentar a solicitação e seus sinais de risco em linguagem clara antes da confirmação.',
         validation: 'Decodificação determinística nos tipos de request cobertos; a explicação corresponde ao payload decodificado, não a um palpite heurístico.',
       },
       ledger: [
@@ -236,7 +235,7 @@ export const pt2: Dict2 = {
         tabs: ['BRUTO', 'DECODIFICADO', 'ACHADOS', 'EXPLICAÇÃO'],
         raw: '0x095ea7b3…  ·  eth_sendTransaction  ·  data: a94f…c201',
         decoded: 'approve(spender: 0x7d3e…91af, amount: MAX_UINT256)  ·  chainId: 1 → request criado para 137',
-        findings: 'ALTO · aprovação ilimitada — MÉDIO · chainId incompatível — INFO · concessão permit2',
+        findings: 'ALTO · aprovação ilimitada — MÉDIO · rede suspeita — INFO · interação com contrato',
         explanation: 'Isto concede a um contrato permissão para mover TODO este token, numa rede diferente da que sua carteira está. Nada é assinado até você decidir.',
       },
     },

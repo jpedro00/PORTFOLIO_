@@ -11,6 +11,8 @@ import './styles/layout.css';
 import './styles/home.css';
 import './styles/case.css';
 import './styles/provenance.css';
+import './styles/cipher.css';
+import './styles/meridian3d.css';
 import { App } from './app/App';
 
 createRoot(document.getElementById('root')!).render(

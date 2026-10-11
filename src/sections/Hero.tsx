@@ -34,10 +34,11 @@ export function Hero() {
   }, []);
 
   return (
-    <section id="hero" className="hero" data-source="hero" aria-label="João Pedro — Full Stack Developer and AI Engineer">
+    <section id="hero" className="hero" data-source="hero" aria-label="João Pedro — Tech Lead and AI Engineer">
       <div className="hero-field" aria-hidden="true" />
       <div className="wrap hero-inner">
         <p className="mono hero-eyebrow reveal">{t.hero.eyebrow}</p>
+        <p className="hero-intro reveal">{t.hero.intro}</p>
 
         <h1 className="hero-name reveal">
           <span className="hero-name-line">JOÃO</span>
